@@ -1,7 +1,7 @@
 {
   "button-islands": {
     "coming_soon": true,
-    "header_image": "",
+    "header_image": "assets/games/button-islands/header.jpg",
     "is_free": false,
     "platforms": [
       "windows",
