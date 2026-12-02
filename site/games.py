@@ -29,4 +29,13 @@ GAMES = [
         "description": "Buy buttons shaped like blocks, fit them onto your grid and click them for cash. "
                        "Harder shapes pay bigger multipliers.",
     },
+    {
+        "slug": "pixel-glitch",
+        "name": "Pixel Glitch",
+        "app_id": 5792760,
+        "site": "https://tiny-depth-studio.github.io/Pixel-Glitch-Legal/",
+        "genre": "Incremental pixel destruction",
+        "description": "Fire exploit packets at a perfect pixel city and watch it dissolve into code. "
+                       "Agent programs fight back; break each guardian and go 100 layers deep.",
+    },
 ]
