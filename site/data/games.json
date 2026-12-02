@@ -22,5 +22,16 @@
     "release_date": "26 Jul 2026",
     "store_live": true,
     "store_url": "https://store.steampowered.com/app/3810540/"
+  },
+  "pixel-glitch": {
+    "coming_soon": true,
+    "header_image": "",
+    "is_free": false,
+    "platforms": [
+      "windows"
+    ],
+    "release_date": "",
+    "store_live": false,
+    "store_url": "https://store.steampowered.com/app/5792760/"
   }
 }
