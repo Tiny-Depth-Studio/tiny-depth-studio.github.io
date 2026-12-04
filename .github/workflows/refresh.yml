@@ -8,7 +8,6 @@ on:
     branches: [main]
     paths:
       - "site/**"
-      - "assets/site.css"
       - ".github/workflows/refresh.yml"
 
 permissions:
@@ -55,7 +54,7 @@ jobs:
           git fetch --depth=1 origin main
           git reset --mixed FETCH_HEAD
 
-          git add index.html 404.html site/data/games.json assets/games
+          git add index.html 404.html assets/site.css site/data/games.json assets/games
           if git diff --cached --quiet; then
             echo "Nothing new once synced with main."
             exit 0

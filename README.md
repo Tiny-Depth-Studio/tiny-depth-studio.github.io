@@ -3,8 +3,10 @@
 Studio home page, served by GitHub Pages at https://tiny-depth-studio.github.io/ (organization site: the repository
 name `tiny-depth-studio.github.io` is what puts it at the domain root).
 
-- `index.html` and `404.html` are **generated** by `site/build_site.py`; never hand-edit them. The stylesheet is
-  `assets/site.css`. `assets/` also holds the studio logo (512 px, square), the favicon, the touch icon and, for released games only, the card headers in `assets/games/<slug>/header.jpg`.
+- `index.html`, `404.html` and the stylesheet `assets/site.css` are **generated** by `site/build_site.py`; never
+  hand-edit them. The stylesheet is the studio's base, `site/base_style.py` (the same file in all four site
+  repositories: this one and the three `<Game>-Legal` sites, so they keep one family look; change it in all four
+  together), plus the studio theme in `site/landing_style.py`. `assets/` also holds the studio logo (512 px, square), the favicon, the touch icon and, for released games only, the card headers in `assets/games/<slug>/header.jpg`.
 - Every game keeps its own site in its own repository, published as a project page under this domain:
   - Clicker Ore: `Tiny-Depth-Studio/Clicker-Ore-Legal` at https://tiny-depth-studio.github.io/Clicker-Ore-Legal/.
     Its address must not move: shipped game builds read its privacy policy and `site/data/updates_*.json` from there.
@@ -22,7 +24,7 @@ python site/steam.py        # Steam status, release date and header art -> site/
 python site/build_site.py   # render index.html and 404.html
 ```
 
-`.github/workflows/refresh.yml` runs both twice a day, on every push that touches `site/` or the stylesheet, and on
+`.github/workflows/refresh.yml` runs both twice a day, on every push that touches `site/`, and on
 demand, and commits only when something changed. When a game's store page goes public, its card switches from
 "Coming soon to Steam" to the Steam button and the store header on the next run.
 
@@ -33,7 +35,7 @@ demand, and commits only when something changed. When a game's store page goes p
    and enable Pages.
 2. Add one entry to `GAMES` in `site/games.py` (slug, name, Steam app id, site URL, genre, description).
 3. Until the store page is public the card shows no game art: `header_image` stays empty and the card draws a cover with the game name on its accent colour, so nothing of an unreleased game is published. Once the store page is public, `site/steam.py` downloads the Steam header to `assets/games/<slug>/header.jpg`.
-4. Optional: give the card its own button colour with `.game.<slug> { --game-accent: ...; }` in `assets/site.css`.
+4. Optional: give the card its own button colour with `.card.game.<slug> { --game-accent: ...; }` in `site/landing_style.py`.
 
 ## Security
 

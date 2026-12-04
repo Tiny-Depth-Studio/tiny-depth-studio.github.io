@@ -4,7 +4,9 @@ Cards come from site/games.py (name, genre, description, site) plus
 site/data/games.json (Steam button, release date, header image), which
 site/steam.py writes.
 
-The pages ship no JavaScript and no inline style. The Content-Security-Policy
+The pages ship no JavaScript and no inline style. assets/site.css is written here too, from the studio's shared
+base stylesheet (site/base_style.py, the same file on every Tiny Depth Studio site) and the studio theme
+(site/landing_style.py). The Content-Security-Policy
 allows the stylesheet and images from this origin only, so nothing on the page
 can load or run anything from anywhere else.
 
@@ -24,6 +26,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 from games import GAMES
+import landing_style
 
 DATA = os.path.join(HERE, "data", "games.json")
 
@@ -60,63 +63,77 @@ HEAD = """<!DOCTYPE html>
 <link rel="stylesheet" href="{root}assets/site.css">
 </head>
 <body>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="{root}"><img src="{root}assets/logo.png" alt=""><span>{studio}</span></a>
-    <nav class="links">
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="topbar-brand" href="{root}"><img src="{root}assets/logo.png" alt="" width="28" height="28"><span>{studio}</span></a>
+    <nav class="topbar-nav" aria-label="Sections">
       <a href="{root}#games">Games</a>
       <a href="{root}#about">About</a>
       <a href="{root}#contact">Contact</a>
     </nav>
+    <a class="btn sm topbar-cta" href="mailto:{email}">Get in touch</a>
   </div>
-</header>
+</div>
 """
 
 FOOT = """
 <div class="wrap">
   <footer class="site">
-    <span>© {year} {studio}</span>
+    <span>© {year} <a href="{root}">{studio}</a> · <a href="mailto:{email}">{email}</a></span>
     <span class="footer-games">{game_links}</span>
   </footer>
 </div>
-
 </body>
 </html>
 """
 
 INDEX = """
-<main>
-  <section class="hero wrap">
-    <img src="assets/logo.png" alt="{studio} logo">
+<header class="hero" id="top">
+  <div class="wrap">
+    <img class="hero-logo" src="assets/logo.png" alt="{studio} logo" width="512" height="512">
+    <span class="kicker">Independent game studio</span>
     <h1>{studio}</h1>
-    <p>An independent game studio making games that are easy to start and hard to put down.</p>
-  </section>
+    <p class="lede">An independent game studio making games that are easy to start and hard to put down.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#games">Our games</a>
+      <a class="btn ghost" href="mailto:{email}">Get in touch</a>
+    </div>
+  </div>
+</header>
 
+<main>
   <section class="block" id="games">
     <div class="wrap">
-      <span class="kicker">Games</span>
-      <h2>Our games</h2>
-      <div class="games">
+      <div class="block-head">
+        <span class="kicker">Games</span>
+        <h2>Our games</h2>
+        <p class="block-dek">Every game has its own site with a player guide, update notes and its legal pages.</p>
+      </div>
+      <div class="card-grid games">
 {cards}
-        <div class="game soon">More games are on the way.</div>
+        <div class="card game soon">More games are on the way.</div>
       </div>
     </div>
   </section>
 
-  <section class="block about" id="about">
+  <section class="block" id="about">
     <div class="wrap">
-      <span class="kicker">About</span>
-      <h2>The studio</h2>
-      <p>{studio} builds and runs its games end to end: design, code, art direction, live updates and player support. Every game gets its own site with guides, update notes and its legal pages.</p>
+      <div class="block-head">
+        <span class="kicker">About</span>
+        <h2>The studio</h2>
+        <p class="block-dek">{studio} builds and runs its games end to end: design, code, art direction, live updates and player support. Every game gets its own site with guides, update notes and its legal pages.</p>
+      </div>
     </div>
   </section>
 
   <section class="block" id="contact">
     <div class="wrap">
-      <span class="kicker">Contact</span>
-      <h2>Get in touch</h2>
-      <div class="contact-row">
+      <div class="block-head">
+        <span class="kicker">Contact</span>
+        <h2>Get in touch</h2>
+        <p class="block-dek">Questions, press, creators and player support: one address, read by the people who make the games.</p>
+      </div>
+      <div class="legal-row">
         <a class="btn" href="mailto:{email}">{email}</a>
       </div>
     </div>
@@ -124,14 +141,14 @@ INDEX = """
 </main>
 """
 
-CARD = """        <article class="game {slug}">
+CARD = """        <article class="card lift game {slug}">
           {cover}
           <div class="body">
             <h3>{name}</h3>
-            <span class="meta">{meta}</span>
+            <span class="card-meta">{meta}</span>
             <p>{description}</p>
             <div class="actions">
-              <a class="btn primary" href="{site}">Game website</a>
+              <a class="btn" href="{site}">Game website</a>
               {store}
             </div>
             <div class="legal">
@@ -142,17 +159,17 @@ CARD = """        <article class="game {slug}">
         </article>"""
 
 NOT_FOUND = """
-<main>
-  <section class="not-found wrap hero">
+<header class="hero">
+  <div class="wrap">
     <span class="kicker">404</span>
     <h1>Nothing down here</h1>
-    <p>This page does not exist. It may have moved, or the link was mistyped.</p>
-    <div class="actions">
-      <a class="btn primary" href="/">Back to the studio</a>
-      <a class="btn" href="/#games">Our games</a>
+    <p class="lede">This page does not exist. It may have moved, or the link was mistyped.</p>
+    <div class="hero-actions">
+      <a class="btn" href="/">Back to the studio</a>
+      <a class="btn ghost" href="/#games">Our games</a>
     </div>
-  </section>
-</main>
+  </div>
+</header>
 """
 
 
@@ -173,7 +190,7 @@ def store_button(store):
     if not store["store_live"]:
         return '<span class="btn soon" aria-disabled="true">Coming soon to Steam</span>'
     label = "Wishlist on Steam" if store.get("coming_soon") else "Steam page"
-    return '<a class="btn" href="{0}">{1}</a>'.format(esc(store["store_url"]), label)
+    return '<a class="btn ghost" href="{0}">{1}</a>'.format(esc(store["store_url"]), label)
 
 
 def card(game, store):
@@ -201,10 +218,11 @@ def card(game, store):
 
 def page(title, description, root, body):
     head = HEAD.format(csp=CSP, title=esc(title), description=esc(description),
-                       studio=STUDIO, site_url=SITE_URL, root=root)
+                       studio=STUDIO, site_url=SITE_URL, root=root, email=EMAIL)
     links = " · ".join('<a href="{0}">{1}</a>'.format(esc(game["site"]), esc(game["name"]))
                        for game in GAMES)
-    return head + body + FOOT.format(year=YEAR, studio=STUDIO, game_links=links)
+    return head + body + FOOT.format(year=YEAR, studio=STUDIO, game_links=links, root=root or SITE_URL,
+                                     email=EMAIL)
 
 
 def write(name, text):
@@ -221,6 +239,7 @@ def main():
     write("index.html", page(STUDIO, description, "",
                              INDEX.format(studio=STUDIO, email=EMAIL, cards=cards)))
     write("404.html", page("Page not found - " + STUDIO, description, "/", NOT_FOUND))
+    write(os.path.join("assets", "site.css"), landing_style.CSS.lstrip("\n"))
     print("index.html: {0} games".format(len(GAMES)))
 
 
