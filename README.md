@@ -10,6 +10,8 @@ name `tiny-depth-studio.github.io` is what puts it at the domain root).
     Its address must not move: shipped game builds read its privacy policy and `site/data/updates_*.json` from there.
   - Button Islands: `Tiny-Depth-Studio/Button-Islands-Legal` at https://tiny-depth-studio.github.io/Button-Islands-Legal/.
     The game opens its privacy policy and terms from there.
+  - Pixel Glitch: `Tiny-Depth-Studio/Pixel-Glitch-Legal` at https://tiny-depth-studio.github.io/Pixel-Glitch-Legal/.
+    The game opens its privacy policy and terms from there.
 - Links to game sites are absolute (`https://tiny-depth-studio.github.io/...`) so the page also works when opened from
   disk.
 
@@ -26,7 +28,9 @@ demand, and commits only when something changed. When a game's store page goes p
 
 ## Adding a game
 
-1. Create its `<Game>-Legal` repository with the same layout as `Button-Islands-Legal` and enable Pages.
+1. Create its `<Game>-Legal` repository with the same layout as `Button-Islands-Legal` (root `README.md`, `LICENSE`,
+   `.gitignore`, `.nojekyll`, `site/` generator, generated pages in the root, `player_guide_<code>.html` for the guide)
+   and enable Pages.
 2. Add one entry to `GAMES` in `site/games.py` (slug, name, Steam app id, site URL, genre, description).
 3. Until the store page is public the card shows no game art: `header_image` stays empty and the card draws a cover with the game name on its accent colour, so nothing of an unreleased game is published. Once the store page is public, `site/steam.py` downloads the Steam header to `assets/games/<slug>/header.jpg`.
 4. Optional: give the card its own button colour with `.game.<slug> { --game-accent: ...; }` in `assets/site.css`.
