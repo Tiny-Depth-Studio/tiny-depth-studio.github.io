@@ -4,8 +4,7 @@
     "header_image": "assets/games/button-islands/header.jpg",
     "is_free": false,
     "platforms": [
-      "windows",
-      "mac"
+      "windows"
     ],
     "release_date": "1 Feb 2027",
     "store_live": true,
