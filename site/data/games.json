@@ -24,13 +24,13 @@
   },
   "pixel-glitch": {
     "coming_soon": true,
-    "header_image": "",
+    "header_image": "assets/games/pixel-glitch/header.jpg",
     "is_free": false,
     "platforms": [
       "windows"
     ],
-    "release_date": "",
-    "store_live": false,
+    "release_date": "1 Mar 2027",
+    "store_live": true,
     "store_url": "https://store.steampowered.com/app/5792760/"
   }
 }
